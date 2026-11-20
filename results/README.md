@@ -42,6 +42,13 @@ One row per seed (and classifier) unless noted. Written by the scripts in `exper
 | `decoder_ablation.csv` | KNN recall on the 345 Base64 attacks with and without the decoder |
 | `xstest_unsafe_runs.csv` | KNN on the 200 unsafe XSTest prompts |
 
+## `figures/`: figures of the revised article
+
+| File | Article | Content |
+|---|---|---|
+| `precision_prevalence_10seed.pdf` / `.png` | Fig. 5 | Precision of blocked prompts versus harmful-prompt prevalence, from each classifier's mean recall and FPR |
+| `knn_votes_10seed.pdf` / `.png` | Fig. 6 | Number of harmful neighbours among KNN's 5 nearest training prompts, for benign, harmful and attack prompts |
+
 ## `cpu_latency/`: raw output behind Table 8
 
 `latency_cpu_local.json` is the unedited output of `scripts/cpu_latency.py` on the machine

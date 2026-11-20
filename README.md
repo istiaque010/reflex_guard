@@ -37,6 +37,51 @@ flowchart LR
 
 ---
 
+## Results
+
+Revised paper: 32,500 training prompts, 3,383 held-out test prompts from sources not used in training,
+and 2,185 attack prompts. Every value is the mean over 10 random seeds, with each classifier at the
+threshold chosen by 5-fold cross-validation on the training data.
+
+**Held-out test set** (Table 4, full table in [`results/paper_tables/table4_heldout.csv`](results/paper_tables/table4_heldout.csv))
+
+| Classifier | &tau; (CV) | Precision | Recall | FPR | F1 |
+|---|:-:|:-:|:-:|:-:|:-:|
+| **KNN (k = 5)** | 0.41 | **0.957** | **0.912** | 0.028 | **0.934 &plusmn; 0.005** |
+| TF-IDF + Logistic Regression (baseline) | 0.52 | 0.937 | 0.742 | 0.034 | 0.828 |
+| Logistic Regression | 0.48 | 0.949 | 0.645 | 0.024 | 0.768 |
+| XGBoost | 0.49 | 0.942 | 0.621 | 0.026 | 0.749 |
+| Random Forest | 0.51 | 0.937 | 0.623 | 0.029 | 0.749 |
+| AdaBoost | 0.50 | 0.912 | 0.632 | 0.042 | 0.747 |
+| HistGradientBoosting | 0.56 | 0.950 | 0.604 | 0.022 | 0.738 |
+| LightGBM | 0.51 | 0.952 | 0.602 | **0.021** | 0.738 |
+
+**Attacks** (KNN recall)
+
+| Attack set | Prompts | KNN | Other six classifiers |
+|---|:-:|:-:|:-:|
+| GCG-style suffix | 1,150 | 0.831 | 0.68&ndash;0.74 |
+| Base64-encoded | 345 | 0.812 | 0.25&ndash;0.34 |
+| DrAttack-style scaffolding | 690 | 0.774 | 0.29&ndash;0.50 |
+| JailbreakBench GCG and PAIR (released prompts) | up to 100 each | 0.77&ndash;0.87 | TF-IDF: 0.11&ndash;0.25 |
+
+**Latency** (KNN, batch size 1): mean 20.4 ms and P99 53.8 ms on a desktop CPU (Table 8); mean 88.7 ms on a Tesla T4 GPU (Table 6).
+
+<p align="center">
+  <img src="results/figures/knn_votes_10seed.png" width="88%" alt="KNN score distributions for benign, harmful and attack prompts">
+</p>
+<p align="center"><em>How many of the 5 nearest training prompts are harmful. A prompt is flagged at 3 or more (&tau; = 0.41).</em></p>
+
+<p align="center">
+  <img src="results/figures/precision_prevalence_10seed.png" width="70%" alt="Precision of blocked prompts versus harmful-prompt prevalence">
+</p>
+<p align="center"><em>Precision of blocked prompts falls when harmful prompts are rare: 0.245 for KNN at 1% prevalence, 0.781 at 10%.</em></p>
+
+All tables of the revised paper are in [`results/paper_tables/`](results/paper_tables/), the per-seed results in
+[`results/experiments/`](results/experiments/), and the figures (PNG and PDF) in [`results/figures/`](results/figures/).
+
+---
+
 ## Quick start (no GPU, no download)
 
 ```bash
@@ -62,6 +107,7 @@ To train and use a real guard, follow [Run the pipeline on the paper's corpus](#
 | `data/attacks/ATTACK_CONFIGURATION.md` | Categories, suffix types, sampling (seed 42), what is original or regenerated | |
 | `results/paper_tables/` | Tables 4 to 11 of the revised article as CSV (first-version tables in `first_version/`) | Values as reported |
 | `results/experiments/` | Per-seed results behind the revised tables (10 seeds) | Produced by `experiments/` |
+| `results/figures/` | Figures 5 and 6 of the revised article (PNG and PDF) | |
 | `experiments/` | Scripts of the 10-seed experiments of the revised paper | |
 | `results/cpu_latency/` | Raw output behind Table 8 | Produced by `scripts/cpu_latency.py` |
 | `src/reflex_guard/` | The library: preprocessing, embedding, classifiers, guard, metrics, attacks, corpus code | |
@@ -218,7 +264,7 @@ scripts/             build_dataset, rebuild_paper_corpus, train, evaluate, attac
                      structural_detector_eval, build_clean_corpus, demo
 experiments/         the 10-seed experiments of the revised paper
 data/                corpus/ and attacks/ (see above)
-results/             paper_tables/, experiments/ and cpu_latency/ (see results/README.md)
+results/             paper_tables/, experiments/, figures/ and cpu_latency/ (see results/README.md)
 docs/                REPRODUCING.md: environment, protocol and provenance
 tests/               25 tests
 ```
