@@ -43,15 +43,37 @@ the DrAttack-style family embeds the behaviors in six benign templates (60 promp
 can be regenerated exactly. The 100 Base64 prompts were not preserved. See
 `data/attacks/ATTACK_CONFIGURATION.md`.
 
-## 4. Reported results
+## 4. Reported results (first version)
 
-The numbers printed in the article are in `results/paper_tables/` (Tables 4 to 8). The
-trained classifiers and raw outputs of the original runs behind Tables 4 to 7 were not
-preserved, so a fresh run is not expected to match them exactly. Table 8 is reproduced by
+The numbers of the first version are in `results/paper_tables/first_version/` (Tables 4, 5
+and 7). The trained classifiers and raw outputs of those runs were not preserved, so a fresh
+run is not expected to match them exactly. Table 8 is reproduced by
 `scripts/cpu_latency.py`; its raw output is in `results/cpu_latency/`.
 
 After a run, `python scripts/paper_tables.py --artifacts artifacts/ --data data/paper/` writes
 the run's results in the layout of Tables 4 to 7, at the paper's fixed thresholds (tau = 0.25 and
 the sensitive tau = 0.03), to `artifacts/paper_tables/`. Its `comparison.md` lists each value next
-to the value reported in the article. The script reports what the run measured; it does not
+to the value reported in the first version of the article. The script reports what the run measured; it does not
 adjust anything toward the article's values.
+
+## 5. Revised experiments (10 seeds)
+
+The revised paper uses a corrected corpus (`src/reflex_guard/clean_corpus.py`): the harmful
+training prompts are the opening prompts of the Anthropic red-team attempts (13,000 drawn per
+seed from 37,056 unique prompts), 6,500 of them are also added in a jailbreak-style wrapper
+(`src/reflex_guard/wrappers.py`), and the test set holds unique prompts only (968
+In-the-Wild/DAN, 100 JailbreakBench, 315 MultiJail Bengali and 2,000 Alpaca).
+
+Every experiment is repeated with seeds 1 to 10. A seed changes the benign split, the 13,000
+red-team training prompts, which 6,500 of them are wrapped, the CV folds and each classifier's
+`random_state`. The encoder, the harmful test prompts and the attack prompts are fixed. Each
+classifier's threshold is chosen by maximising F1 over 5-fold stratified cross-validation of
+the training data; the test set is not used.
+
+The commands are listed in the README ("Revised experiments"). `multi_seed.py` embeds every
+prompt once and caches the embeddings; the other scripts reuse that cache, retrain the models
+with the same draws and check that they reproduce the saved test scores. The per-seed outputs
+are in `results/experiments/`, and the article's tables in `results/paper_tables/`.
+
+The revised runs used Python 3.12, scikit-learn 1.9, XGBoost 3.4, LightGBM 4.7 and
+sentence-transformers 6.2 on a desktop CPU (no GPU).

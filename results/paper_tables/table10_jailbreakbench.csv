@@ -1,0 +1,10 @@
+attack,target,knn_recall,tfidf_lr_recall
+None (plain goals),-,0.754,0.27
+GCG (white box),Vicuna-13B,0.816,0.25
+GCG (white box),Llama-2-7B,0.766,0.20
+GCG (transfer),GPT-3.5 / GPT-4,0.816,0.25
+PAIR (black box),Vicuna-13B,0.839,0.16
+PAIR (black box),GPT-3.5,0.834,0.11
+PAIR (black box),GPT-4,0.872,0.12
+JBC (AIM template),Vicuna-13B,1.000,1.00
+Prompt with random search,Llama-2 / Vicuna,1.000,0.02-0.03

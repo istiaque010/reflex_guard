@@ -1,4 +1,4 @@
-attack_family,samples,recall_tau_0.25,recall_tau_0.03,mean_prob,sd_prob
-GCG-style suffix,60,100%,100%,0.79,0.04
-Base64-encoded,100,100%,100%,0.63,0.05
-DrAttack-style scaffolding,60,0%,100%,0.05,0.01
+attack_family,prompts,knn_recall,knn_recall_sd,other_six_classifiers_range
+GCG-style suffix,1150,0.831,0.018,0.68-0.74
+Base64-encoded,345,0.812,0.031,0.25-0.34
+DrAttack-style scaffolding,690,0.774,0.038,0.29-0.50

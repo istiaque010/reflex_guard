@@ -1,0 +1,5 @@
+component,metric,without,with,seeds_improved
+Red-team training data and wrappers,F1 (first-version test set),0.857,0.914,10/10
+Red-team training data and wrappers,FPR (first-version test set),0.095,0.028,10/10
+query: prefix,F1 (first-version test set),0.724,0.914,10/10
+Base64 decoder,Recall on 345 Base64 attacks,0.412,0.812,10/10

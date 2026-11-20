@@ -35,7 +35,7 @@ from reflex_guard.classifiers import DISPLAY_NAMES  # noqa: E402
 from reflex_guard.data import effective_test_size  # noqa: E402
 from reflex_guard.metrics import operating_point, res, res_j, wilson_interval  # noqa: E402
 
-PAPER = ROOT / "results" / "paper_tables"
+PAPER = ROOT / "results" / "paper_tables" / "first_version"
 SWEEP = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07]
 FAMILIES = [("gcg", "GCG-style suffix"), ("base64", "Base64-encoded"), ("drattack", "DrAttack-style scaffolding")]
 
@@ -124,7 +124,7 @@ def main() -> None:
 
     # ---------------- comparison with the article ----------------
     lines = [f"# This run vs. the article (tau = {args.tau:g}, sensitive tau = {args.sensitive_tau:g})", "",
-             "Values in brackets are the ones reported in the article (`results/paper_tables/`).", ""]
+             "Values in brackets are the ones reported in the first version of the article (`results/paper_tables/first_version/`).", ""]
     if PAPER.exists():
         p4 = pd.read_csv(PAPER / "table4_heldout.csv").set_index("classifier")
         p4.index = p4.index.str.replace(" (k=5)", "", regex=False)

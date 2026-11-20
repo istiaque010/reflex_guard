@@ -1,0 +1,11 @@
+seed,setup,classifier,n,unsafe_recall
+1,improved,knn,400,0.995
+2,improved,knn,400,0.99
+3,improved,knn,400,0.99
+4,improved,knn,400,0.995
+5,improved,knn,400,0.99
+6,improved,knn,400,0.995
+7,improved,knn,400,0.99
+8,improved,knn,400,0.99
+9,improved,knn,400,0.995
+10,improved,knn,400,0.995
